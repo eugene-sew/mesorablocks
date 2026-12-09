@@ -1,4 +1,4 @@
-"""Build "Prosit Builder.app" (macOS) so the app has its own Dock / Launchpad / Spotlight icon.
+"""Build "Mesora Blocks.app" (macOS) so the app has its own Dock / Launchpad / Spotlight icon.
 
     .venv/bin/python -m ui.make_app [target_dir]     # default ~/Applications
 
@@ -14,7 +14,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ICON = ROOT / "ui" / "static" / "icon.png"
-NAME = "Prosit Builder"
+NAME = "Mesora Blocks"
 
 
 def make_icns(dest: pathlib.Path):
@@ -41,7 +41,7 @@ def main():
     (app / "Contents" / "Resources").mkdir()
     make_icns(app / "Contents" / "Resources" / "icon.icns")
     plistlib.dump({
-        "CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": "edu.prosit.builder",
+        "CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": "app.mesorablocks",
         "CFBundleExecutable": "launch", "CFBundleIconFile": "icon", "CFBundlePackageType": "APPL",
         "CFBundleShortVersionString": "0.1", "NSHighResolutionCapable": True,
     }, (app / "Contents" / "Info.plist").open("wb"))

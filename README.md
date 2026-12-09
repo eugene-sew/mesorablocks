@@ -16,6 +16,8 @@ Requirements ──► Architect ──► [you approve the design] ──► Co
 Running API · tests passing · Swagger docs · downloadable project
 ```
 
+![Mesora Blocks: a generated clinic API running, with a request sent from the Run view](docs/images/run.png)
+
 ---
 
 ## Features
@@ -30,6 +32,8 @@ Running API · tests passing · Swagger docs · downloadable project
 ---
 
 ## How it works
+
+![How Mesora Blocks turns a description into a running API](docs/images/architecture.png)
 
 Each agent is an LLM in a **ReAct loop** (Thought → Action → Observation). It asks for a tool call, the code runs the tool, and the result goes into the next step. The LLM never runs code itself.
 
@@ -75,7 +79,7 @@ cd mesorablocks
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env          # then set LLM_PROVIDER and a key
-docker build -t prosit-sandbox sandbox/
+docker build -t mesora-sandbox sandbox/
 ```
 
 ### Choose a model
@@ -110,6 +114,19 @@ Set these in `.env`:
 ---
 
 ## The workspace UI
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/chat.png" alt="The requirements chat beside the generated code"><br><sub><b>Requirements chat.</b> The assistant asks one question at a time while the code appears beside it.</sub></td>
+<td width="50%"><img src="docs/images/approve.png" alt="The design approval card with endpoints, access levels and rules"><br><sub><b>Design approval.</b> Endpoints, who can call them, and the business rules, in plain English.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/tests.png" alt="The Tests view with every test passing"><br><sub><b>Tests.</b> Every test the tester ran, with its result.</sub></td>
+<td width="50%"><img src="docs/images/map.png" alt="The Map view showing modules and routes"><br><sub><b>Map.</b> How the API's modules connect, and the routes each one serves.</sub></td>
+</tr>
+</table>
+
+<sub>Screenshots show the clinic appointments example included in <code>golden/clinic</code>.</sub>
 
 | View | Shows |
 | --- | --- |

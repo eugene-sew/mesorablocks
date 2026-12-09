@@ -1,7 +1,7 @@
 """Desktop app: the same UI in a native window (pywebview), no browser.
 
     .venv/bin/python -m ui.desktop
-    .venv/bin/python -m ui.make_app      # macOS: build "Prosit Builder.app" for the Dock / Launchpad
+    .venv/bin/python -m ui.make_app      # macOS: build "Mesora Blocks.app" for the Dock / Launchpad
 """
 import pathlib
 import socket
@@ -26,7 +26,7 @@ def _mac_branding():
         return
     info = NSBundle.mainBundle().localizedInfoDictionary() or NSBundle.mainBundle().infoDictionary()
     if info is not None:
-        info["CFBundleName"] = "Prosit Builder"
+        info["CFBundleName"] = "Mesora Blocks"
     NSApplication.sharedApplication().setApplicationIconImage_(NSImage.alloc().initWithContentsOfFile_(str(ICON)))
 
 
@@ -41,7 +41,7 @@ def main():
         time.sleep(0.05)
 
     webview.settings["ALLOW_DOWNLOADS"] = True  # "Download code" saves the zip via a native dialog
-    webview.create_window("Prosit Builder", f"http://127.0.0.1:{port}/?desktop=1",
+    webview.create_window("Mesora Blocks", f"http://127.0.0.1:{port}/?desktop=1",
                           width=1480, height=920, min_size=(1000, 640))
     if sys.platform == "darwin":
         _mac_branding()

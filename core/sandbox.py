@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 CHECK = pathlib.Path(__file__).resolve().parent.parent / "sandbox" / "check.py"
-IMAGE = "prosit-sandbox"
+IMAGE = "mesora-sandbox"
 TIMEOUT = 120
 
 
@@ -40,7 +40,7 @@ def serve(workspace: str, port: int = 8000) -> subprocess.Popen:
     """Start the API on http://127.0.0.1:<port>. Docker: same limits as checks, port bound to localhost only."""
     ws = str(pathlib.Path(workspace).resolve())
     if os.getenv("SANDBOX", "docker") == "docker":
-        cmd = ["docker", "run", "--rm", "--name", f"prosit-serve-{port}", "--memory", "512m", "--cpus", "1",
+        cmd = ["docker", "run", "--rm", "--name", f"mesora-serve-{port}", "--memory", "512m", "--cpus", "1",
                "--pids-limit", "128", "--read-only", "--tmpfs", "/tmp", "-e", "PYTHONDONTWRITEBYTECODE=1",
                "-p", f"127.0.0.1:{port}:8000", "-v", f"{ws}:/work:ro", IMAGE,
                "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
@@ -51,7 +51,7 @@ def serve(workspace: str, port: int = 8000) -> subprocess.Popen:
 
 def stop(proc: subprocess.Popen, port: int = 8000) -> None:
     if os.getenv("SANDBOX", "docker") == "docker":
-        subprocess.run(["docker", "stop", "-t", "2", f"prosit-serve-{port}"], capture_output=True)
+        subprocess.run(["docker", "stop", "-t", "2", f"mesora-serve-{port}"], capture_output=True)
     proc.terminate()
     proc.wait(timeout=10)
 

@@ -147,7 +147,7 @@ async def lifespan(app):
     _stop_server()
 
 
-app = FastAPI(title="Prosit 2 UI", lifespan=lifespan)
+app = FastAPI(title="Mesora Blocks", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 

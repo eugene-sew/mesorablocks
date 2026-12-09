@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a3412"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1f2937">How Mesora Blocks turns a description into a running API</text>
+  <g font-size="15" fill="#1f2937">
+    <!-- user -->
+    <rect x="40" y="110" width="170" height="80" rx="14" fill="#f3f4f6" stroke="#d1d5db"/>
+    <text x="125" y="145" text-anchor="middle" font-weight="700">You</text>
+    <text x="125" y="168" text-anchor="middle" fill="#6b7280">plain-language chat</text>
+    <!-- agents row -->
+    <rect x="270" y="110" width="190" height="80" rx="14" fill="#fff7ed" stroke="#F96617" stroke-width="2"/>
+    <text x="365" y="145" text-anchor="middle" font-weight="700">Requirements agent</text>
+    <text x="365" y="168" text-anchor="middle" fill="#6b7280">one question at a time</text>
+    <rect x="520" y="110" width="190" height="80" rx="14" fill="#fff7ed" stroke="#F96617" stroke-width="2"/>
+    <text x="615" y="145" text-anchor="middle" font-weight="700">Architect agent</text>
+    <text x="615" y="168" text-anchor="middle" fill="#6b7280">writes a checked spec</text>
+    <rect x="770" y="110" width="190" height="80" rx="14" fill="#F96617"/>
+    <text x="865" y="145" text-anchor="middle" font-weight="700" fill="#fff">You approve</text>
+    <text x="865" y="168" text-anchor="middle" fill="#ffedd5">or request a change</text>
+    <!-- build loop -->
+    <rect x="520" y="270" width="190" height="80" rx="14" fill="#fff7ed" stroke="#F96617" stroke-width="2"/>
+    <text x="615" y="305" text-anchor="middle" font-weight="700">Coder agent</text>
+    <text x="615" y="328" text-anchor="middle" fill="#6b7280">writes app/, ReAct loop</text>
+    <rect x="770" y="270" width="190" height="80" rx="14" fill="#fff7ed" stroke="#F96617" stroke-width="2"/>
+    <text x="865" y="305" text-anchor="middle" font-weight="700">Tester agent</text>
+    <text x="865" y="328" text-anchor="middle" fill="#6b7280">tests from the spec only</text>
+    <!-- sandbox -->
+    <rect x="520" y="420" width="440" height="80" rx="14" fill="#111827"/>
+    <text x="740" y="455" text-anchor="middle" font-weight="700" fill="#fff">Docker sandbox</text>
+    <text x="740" y="478" text-anchor="middle" fill="#d1d5db">no network · 512 MB · 1 CPU · read-only · 120 s</text>
+    <!-- result -->
+    <rect x="1000" y="262" width="180" height="96" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="1090" y="300" text-anchor="middle" font-weight="700">Running API</text>
+    <text x="1090" y="322" text-anchor="middle" fill="#6b7280">tests passing</text>
+    <text x="1090" y="341" text-anchor="middle" fill="#6b7280">Swagger · download</text>
+    <!-- orchestrator -->
+    <rect x="40" y="270" width="420" height="80" rx="14" fill="#f9fafb" stroke="#d1d5db" stroke-dasharray="6 5"/>
+    <text x="250" y="305" text-anchor="middle" font-weight="700">Orchestrator</text>
+    <text x="250" y="328" text-anchor="middle" fill="#6b7280">shared project state · step log · stop rules</text>
+  </g>
+  <g stroke="#9a3412" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M210 150H266"/><path d="M460 150H516"/><path d="M710 150H766"/>
+    <path d="M865 190V230H615V266"/>
+    <path d="M710 300H766"/><path d="M766 322H714"/>
+    <path d="M615 350V416"/><path d="M865 350V416"/>
+    <path d="M960 310H996"/>
+  </g>
+  <g font-size="13" fill="#9a3412">
+    <text x="720" y="292">tests</text><text x="716" y="342">failures</text>
+    <text x="882" y="225">approved spec</text>
+  </g>
+</svg>
